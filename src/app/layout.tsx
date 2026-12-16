@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans } from 'next/font/google';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import './globals.css';
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+});
+
+export const metadata: Metadata = {
+  title: 'PTUT Class Management System | Project #102',
+  description:
+    'Class Management System (Project #102) for Punjab Tianjin University of Technology (PTUT), Department of Software Engineering Technology — Supervised by Dr. Zaigham Mushtaq.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={plusJakarta.variable}>
+      <body>{children}</body>
+    </html>
+  );
+}
